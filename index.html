@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudVault | Cloud Storage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">☁</span><span>Cloud<span class="brand-accent">Vault</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <a class="nav-link active" href="#files"><span>▦</span> My Files</a>
+        <a class="nav-link" href="#upload-area"><span>⇧</span> Upload Files</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-card"><span class="secure-icon">✓</span><strong>Your files are protected</strong><small>Private cloud storage for your files.</small></div>
+        <div class="user-row"><div class="avatar">S</div><div><strong>My Workspace</strong><small id="user-status">Connecting…</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL WORKSPACE</p><h1>My Files</h1></div>
+        <div class="top-actions"><span class="online-dot"></span><span class="online-text">Cloud connected</span><button class="primary-btn top-upload" id="top-upload-btn">＋ Upload files</button></div>
+      </header>
+
+      <section class="welcome-card">
+        <div class="welcome-copy"><span class="pill">YOUR DIGITAL SPACE</span><h2>Everything you need,<br><em>in one safe place.</em></h2><p>Upload, organize and access your files from anywhere.</p></div>
+        <div class="cloud-art" aria-hidden="true"><div class="cloud-shape">☁</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark">✦</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><div><small>Total files</small><strong id="total-files">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon blue">⇧</span><div><small>Storage used</small><strong id="storage-used">0 Bytes</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Cloud status</small><strong class="status-good">Connected</strong></div></article>
+      </section>
+
+      <section class="upload-panel" id="upload-area">
+        <div class="section-heading"><div><h2>Upload files</h2><p>Add documents, images and more to your cloud.</p></div></div>
+        <div class="drop-zone" id="drop-zone">
+          <div class="upload-symbol">⇧</div><h3>Drag and drop your files here</h3><p>or choose files from your device</p>
+          <button class="outline-btn" id="choose-files-btn">Browse files</button>
+          <small>Maximum file size: 20 MB per file</small>
+          <input type="file" id="file-input" multiple hidden />
+        </div>
+        <div class="upload-progress-wrap" id="upload-progress-wrap" hidden><div class="progress-label"><span id="progress-text">Uploading…</span><span id="progress-percent">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+      </section>
+
+      <section class="files-section" id="files">
+        <div class="files-heading"><div><h2>All files <span class="count-badge" id="file-count">0</span></h2><p>Your files stored in the cloud</p></div><input class="search-input" id="search-input" type="search" placeholder="⌕  Search files..." /></div>
+        <div class="table-wrap"><table><thead><tr><th>NAME</th><th>FILE TYPE</th><th>SIZE</th><th>UPLOADED</th><th>ACTIONS</th></tr></thead><tbody id="file-list"><tr><td colspan="5" class="empty-state">Connecting to your cloud storage…</td></tr></tbody></table></div>
+        <p class="footer-note">Files are stored in Firebase Cloud Storage. File details are saved in Cloud Firestore.</p>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
